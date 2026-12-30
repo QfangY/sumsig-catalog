@@ -60,7 +60,7 @@ export class PdfReader {
         <div class="pg-search-list" id="pgs-list"></div>
       </div>
       <div class="reader-hud idle" id="hud">
-        <span class="hud-tip" id="hud-tip">Scroll to zoom · Drag to pan · Shift + scroll to move · ← → pages · T thumbs · F search</span>
+        <span class="hud-tip" id="hud-tip">Ctrl + scroll to zoom · Drag to pan · ← → pages · T thumbs · F search</span>
         <span class="hud-page" id="hud-page">1 / 1</span>
         <span class="hud-zoom" id="hud-zoom">100%</span>
       </div>`
@@ -112,11 +112,11 @@ export class PdfReader {
     });
     this.resizeObs.observe(this.stage);
 
-    // 滚轮缩放（无需修饰键）；按住 Shift 保留原生滚动
+    // Ctrl + 滚轮缩放；普通滚轮保持滚动翻页
     this.stage.addEventListener(
       "wheel",
       (e) => {
-        if (e.shiftKey) return;
+        if (!e.ctrlKey && !e.metaKey) return;
         e.preventDefault();
         this.setZoom(this.zoom * (e.deltaY > 0 ? 0.9 : 1.1), e);
       },
