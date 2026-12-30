@@ -102,7 +102,7 @@ function renderTree() {
     wrap.innerHTML = `
       <button class="group-head" type="button" aria-expanded="${open}">
         <span class="g-dot"></span>
-        <span class="g-title">${escapeHtml(g.title)}</span>
+        <span class="g-title" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</span>
         <span class="g-count">${g.sheets.length}</span>
         <svg class="g-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </button>
@@ -308,8 +308,8 @@ async function showTable(group, sheetMeta, focusRow = -1) {
     tr.dataset.row = String(idx);
     const tds = [`<td>${String(idx + 1).padStart(2, "0")}</td>`];
     data.columns.forEach((col, ci) => {
-      if (col.image) {
-        const imgs = row.i?.[String(ci)] || [];
+      const imgs = row.i?.[String(ci)] || [];
+      if (col.image || imgs.length) {
         if (!imgs.length) {
           tds.push(`<td class="cell-img"><span class="img-none">NO IMG</span></td>`);
           return;
@@ -321,7 +321,7 @@ async function showTable(group, sheetMeta, focusRow = -1) {
         );
       } else {
         const cls = ci === 0 ? "cell-name" : "cell-spec";
-        tds.push(`<td class="${cls}">${escapeHtml(row.c[ci] || "") || '<span style="color:rgba(18,51,48,.25)">—</span>'}</td>`);
+        tds.push(`<td class="${cls}">${escapeHtml(row.c[ci] || "") || '<span style="color:rgba(0,0,0,.25)">—</span>'}</td>`);
       }
     });
     tr.innerHTML = tds.join("");
