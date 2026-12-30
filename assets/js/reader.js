@@ -34,6 +34,7 @@ export class PdfReader {
     if (this.resizeObs) this.resizeObs.disconnect();
     window.removeEventListener("keydown", this.onKey);
     clearTimeout(this.hintTimer);
+    clearTimeout(this.idleTimer);
     this.wrap?.remove();
     this.stage.replaceChildren();
   }
@@ -58,14 +59,21 @@ export class PdfReader {
         </div>
         <div class="pg-search-list" id="pgs-list"></div>
       </div>
-      <div class="reader-hint" id="hint">Ctrl + scroll to zoom · Drag to pan · Double-click to enlarge · ← → to flip</div>`
+      <div class="reader-hud idle" id="hud">
+        <span class="hud-tip" id="hud-tip">Scroll to zoom · Drag to pan · Shift + scroll to move · ← → pages · T thumbs · F search</span>
+        <span class="hud-page" id="hud-page">1 / 1</span>
+        <span class="hud-zoom" id="hud-zoom">100%</span>
+      </div>`
     );
     this.wrap = wrap;
     this.stage.innerHTML = `<div class="pages" id="pages"></div>`;
 
     this.pagesEl = this.stage.querySelector("#pages");
     this.thumbsEl = wrap.querySelector("#thumbs");
-    this.hintEl = wrap.querySelector("#hint");
+    this.hudEl = wrap.querySelector("#hud");
+    this.hudPage = wrap.querySelector("#hud-page");
+    this.hudZoom = wrap.querySelector("#hud-zoom");
+    this.hudTip = wrap.querySelector("#hud-tip");
     this.searchEl = wrap.querySelector("#pgsearch");
     this.pgsInput = wrap.querySelector("#pgs-input");
     this.pgsList = wrap.querySelector("#pgs-list");
@@ -84,7 +92,9 @@ export class PdfReader {
     this.ratio = first.h / first.w;
 
     this.applyZoom();
-    this.hintTimer = setTimeout(() => this.hintEl.classList.add("hide"), 4200);
+    this.syncHud();
+    this.hintTimer = setTimeout(() => this.hudTip?.classList.add("hide"), 9000);
+    this.idleTimer = setTimeout(() => this.hudEl?.classList.add("idle"), 2600);
   }
 
   bind() {
@@ -102,16 +112,19 @@ export class PdfReader {
     });
     this.resizeObs.observe(this.stage);
 
-    // Ctrl + 滚轮缩放
+    // 滚轮缩放（无需修饰键）；按住 Shift 保留原生滚动
     this.stage.addEventListener(
       "wheel",
       (e) => {
-        if (!e.ctrlKey && !e.metaKey) return;
+        if (e.shiftKey) return;
         e.preventDefault();
-        this.setZoom(this.zoom * (e.deltaY > 0 ? 0.92 : 1.08));
+        this.setZoom(this.zoom * (e.deltaY > 0 ? 0.9 : 1.1), e);
       },
       { passive: false }
     );
+
+    // 鼠标移动时浮出页码 / 缩放提示
+    this.stage.addEventListener("pointermove", () => this.showHud(), { passive: true });
 
     // 拖拽平移
     let drag = null;
@@ -158,6 +171,12 @@ export class PdfReader {
         this.setZoom(this.zoom * 1.15);
       } else if (e.key === "-") {
         this.setZoom(this.zoom / 1.15);
+      } else if (e.key === "0") {
+        this.setMode("width");
+      } else if (e.key === "t" || e.key === "T") {
+        this.toggleThumbs();
+      } else if (e.key === "f" || e.key === "F") {
+        this.toggleSearch();
       }
     };
     window.addEventListener("keydown", this.onKey);
@@ -167,6 +186,20 @@ export class PdfReader {
     this.pgsInput.addEventListener("keydown", (e) => {
       if (e.key === "Escape") this.closeSearch();
     });
+  }
+
+  showHud() {
+    if (!this.hudEl) return;
+    this.hudEl.classList.remove("idle");
+    clearTimeout(this.idleTimer);
+    this.idleTimer = setTimeout(() => this.hudEl.classList.add("idle"), 2600);
+  }
+
+  syncHud() {
+    if (this.hudPage) this.hudPage.textContent = `${this.current} / ${this.meta.count}`;
+    if (this.hudZoom && this.width) {
+      this.hudZoom.textContent = `${Math.round((this.width / this.fitWidth()) * 100)}%`;
+    }
   }
 
   observe() {
@@ -205,7 +238,7 @@ export class PdfReader {
 
   // ---------------------------------------------------------------- 缩放
   fitWidth() {
-    const pad = this.stage.clientWidth > 980 ? 76 : 34;
+    const pad = this.stage.clientWidth > 980 ? 48 : 32;
     return clamp(this.stage.clientWidth - pad, 200, 1500);
   }
 
@@ -223,6 +256,7 @@ export class PdfReader {
     this.width = w;
     this.buildOffsets();
     if (anchor) this.restoreAnchor(anchor);
+    this.syncHud();
     this.opts.onZoom?.(Math.round((w / this.fitWidth()) * 100));
   }
 
@@ -294,6 +328,7 @@ export class PdfReader {
     });
     this.current = target;
     this.opts.onPage?.(target);
+    this.syncHud();
     if (this.thumbsBuilt) this.syncThumb(target);
   }
 
@@ -311,6 +346,7 @@ export class PdfReader {
     if (best !== this.current) {
       this.current = best;
       this.opts.onPage?.(best);
+      this.syncHud();
       if (this.thumbsBuilt) this.syncThumb(best);
     }
   }
@@ -380,7 +416,7 @@ export class PdfReader {
   openSearch() {
     this.searchEl.classList.add("open");
     this.pgsInput.focus();
-    this.hintEl.classList.add("hide");
+    this.hudTip?.classList.add("hide");
   }
 
   closeSearch() {

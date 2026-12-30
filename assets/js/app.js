@@ -438,40 +438,7 @@ async function showPdf(group, sheetMeta, page = 0) {
     const ws = $("#workspace");
     ws.innerHTML = `
       <div class="panel">
-        <div class="panel-head">
-          <div class="ph-title">
-            <h1 id="pdf-title">${escapeHtml(sheetMeta.name)}</h1>
-            <p><span class="tag">${sheetMeta.count} 页</span><span>${escapeHtml(group.title)}</span></p>
-          </div>
-          <div class="ph-tools">
-            <span class="chip" style="cursor:default">${sheetMeta.w}×${sheetMeta.h}</span>
-          </div>
-        </div>
         <div class="reader">
-          <div class="reader-bar">
-            <div class="rb-group">
-              <button class="rb-btn" id="rb-prev" type="button" title="Previous page (←)"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
-              <div class="page-input"><input id="rb-page" type="text" inputmode="numeric" value="1" aria-label="Page"><span>/ ${sheetMeta.count}</span></div>
-              <button class="rb-btn" id="rb-next" type="button" title="Next page (→)"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
-            </div>
-            <span class="rb-sep"></span>
-            <div class="rb-group">
-              <button class="rb-btn" id="rb-out" type="button" title="Zoom out (-)">−</button>
-              <span class="zoom-label" id="rb-zoom">100%</span>
-              <button class="rb-btn" id="rb-in" type="button" title="Zoom in (+)">＋</button>
-            </div>
-            <span class="rb-sep"></span>
-            <div class="rb-group">
-              <button class="rb-btn on" id="rb-fitw" type="button" title="Fit width">Fit width</button>
-              <button class="rb-btn" id="rb-fitp" type="button" title="Fit page">Fit page</button>
-            </div>
-            <span class="rb-sep"></span>
-            <div class="rb-group">
-              <button class="rb-btn" id="rb-thumbs" type="button" title="Thumbnails"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>
-              <button class="rb-btn" id="rb-find" type="button" title="Search in this catalog"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-              <button class="rb-btn" id="rb-full" type="button" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg></button>
-            </div>
-          </div>
           <div class="reader-stage" id="reader-stage"></div>
         </div>
       </div>`;
@@ -487,59 +454,13 @@ async function showPdf(group, sheetMeta, page = 0) {
     }
     if (state.current?.key !== key) return;
 
-    const pageInput = $("#rb-page");
-    const zoomLabel = $("#rb-zoom");
     const stage = $("#reader-stage");
 
     state.reader = new PdfReader(stage, meta, {
       startPage: page || 1,
-      onPage: (n) => {
-        pageInput.value = String(n);
-        history.replaceState(null, "", `#/p/${group.id}/${sheetMeta.id}/${n}`);
-        updateCrumbs(group, sheetMeta, `Page ${n}`);
-      },
-      onZoom: (pct) => {
-        zoomLabel.textContent = `${pct}%`;
-      },
+      // 沉浸式：缩放、平移、翻页全部由鼠标 / 键盘完成，界面不保留工具条
+      onPage: (n) => history.replaceState(null, "", `#/p/${group.id}/${sheetMeta.id}/${n}`),
     });
-
-    const reader = state.reader;
-    $("#rb-prev").addEventListener("click", () => reader.goto(reader.current - 1));
-    $("#rb-next").addEventListener("click", () => reader.goto(reader.current + 1));
-    $("#rb-in").addEventListener("click", () => reader.zoomBy(1.12));
-    $("#rb-out").addEventListener("click", () => reader.zoomBy(1 / 1.12));
-    $("#rb-fitw").addEventListener("click", (e) => {
-      reader.setMode("width");
-      $("#rb-fitw").classList.add("on");
-      $("#rb-fitp").classList.remove("on");
-    });
-    $("#rb-fitp").addEventListener("click", (e) => {
-      reader.setMode("page");
-      $("#rb-fitp").classList.add("on");
-      $("#rb-fitw").classList.remove("on");
-    });
-    $("#rb-thumbs").addEventListener("click", (e) => {
-      const open = reader.toggleThumbs();
-      e.currentTarget.classList.toggle("on", open);
-    });
-    $("#rb-find").addEventListener("click", (e) => {
-      const open = reader.toggleSearch();
-      e.currentTarget.classList.toggle("on", open);
-    });
-    $("#rb-full").addEventListener("click", () => {
-      const el = $(".panel");
-      if (!document.fullscreenElement) el.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    });
-    pageInput.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter") return;
-      const n = Number(pageInput.value.replace(/\D/g, ""));
-      if (n) reader.goto(n);
-      pageInput.blur();
-    });
-    pageInput.addEventListener("focus", () => pageInput.select());
-
-    updateCrumbs(group, sheetMeta, `Page ${reader.current}`);
   } else if (state.reader && page > 0) {
     state.reader.goto(page);
   }

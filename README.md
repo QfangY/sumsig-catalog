@@ -48,10 +48,11 @@
 
 ### 3. 图册阅读器（`assets/js/reader.js`，类 `PdfReader`）
 
-- 沉浸模式：进入图册时隐藏顶部栏（面包屑 + 全局搜索）与标题说明条，图册占满右侧内容区；移动端仅保留目录按钮，避免无法返回。
-- 界面文案全英文（Fit width / Fit page / Thumbnails / Search in this catalog / Fullscreen），符合图册英文语境。
+- 沉浸式全幅：整个右侧区域就是图册内容，不套面板窗口（无圆角/边框/阴影/外边距），也没有顶部工具条；页面从窗口顶端开始铺满，底部仅有一个半透明页码/缩放胶囊，鼠标移动时浮现、静止 2.6 秒后自动淡出。
+- 全鼠标操作：滚轮直接缩放（`Shift + 滚轮` 用于滚动），按住左键拖动平移，双击在 1× 与 1.8× 间切换；键盘 `← →` / `Home` / `End` 翻页，`T` 缩略图，`F` 页内检索，`0` 回到适应宽度。
+- 移动端保留目录按钮，避免隐藏顶栏后无法返回列表。
 - 逐页 WebP 渲染，`IntersectionObserver` 预加载视口 ±1600px 的页面。
-- 导航：页码输入跳转、上/下一页、缩略图抽屉、← → / PageUp / PageDown / Home / End。
+- 导航：连续滚动 + 翻页快捷键、缩略图抽屉（`T`）、页内检索（`F`），当前页写入 URL。
 - 缩放：`Ctrl + 滚轮`、`+`/`-` 按钮、双击（1× ↔ 1.8×），已知缩放比例换算滚动锚点，缩放时保持阅读位置。
 - 模式：Fit width / Fit page；缩放后切换为自定义模式。
 - 平移：鼠标按住拖拽（仅鼠标，避免与触屏滚动冲突）。
@@ -161,6 +162,7 @@ gh api -X POST repos/QfangY/sumsig-catalog/pages -f 'source[branch]=main' -f 'so
 
 | 日期 | 变更内容 | 涉及文件 | 说明 |
 | --- | --- | --- | --- |
+| 2026-12-30 | 图册改为无窗口全幅 + 纯鼠标操作 | `assets/js/app.js`、`assets/js/reader.js`、`assets/css/app.css` | 去掉图册的面板圆角/边框/背景与顶部工具条，整个右侧区域只显示图册；滚轮直接缩放、按住拖动平移、双击放大，缩略图与页内检索改由 `T` / `F` 触发；页码与缩放收进底部自动淡出的半透明胶囊 |
 | 2026-12-30 | 图册大类改英文 + 图册沉浸模式 | `data/manifest.json`、`tools/build_data.py`、`assets/**` | 第四大类别「家居总览」改为 `Furniture Gallery`，图册徽标改「N p」、工具条与页内检索文案全部英文化；进入图册时隐藏顶部栏与标题说明条，图册铺满右侧；缩略图按页面比例占位，避免加载前出现空白细条 |
 | 2026-12-30 | 首次部署到 GitHub Pages | `.gitignore`、`.nojekyll` | 排除原始 1.2 GB 源文件，关闭 Jekyll，启用 Pages |
 | 2026-12-30 | 修复：灯箱默认显示、目录定位与装饰遮挡 | `assets/css/app.css`、`assets/js/app.js` | `hidden` 属性被 `display:flex` 覆盖导致遮罩常驻，补 `.lightbox[hidden]`；当前项在折叠分组内无法滚动定位，改为先展开再 `requestAnimationFrame` 滚动；侧边栏几何装饰移到品牌区避免压住筛选框 |
