@@ -250,7 +250,7 @@ export class PdfReader {
 
   applyZoom(keep = false) {
     const base = this.mode === "page" ? this.fitPage() : this.fitWidth();
-    const w = clamp(base * this.zoom, 120, 4200);
+    const w = clamp(base * this.zoom, this.fitWidth(), 4200); // 最窄不小于适应宽度
     const anchor = keep ? this.viewportAnchor() : null;
     this.pagesEl.style.setProperty("--pg-w", `${w}px`);
     this.width = w;
@@ -293,8 +293,10 @@ export class PdfReader {
 
   setZoom(z, event) {
     const prev = this.zoom;
-    this.zoom = clamp(z, 0.35, 4);
-    this.mode = "custom";
+    const next = clamp(z, 1, 4); // 只允许放大，最小为适应宽度的 100%
+    if (next === prev) return;
+    this.zoom = next;
+    this.mode = next === 1 ? "width" : "custom";
     this.applyZoom(true);
     if (event) {
       const rect = this.stage.getBoundingClientRect();
