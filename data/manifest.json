@@ -1,0 +1,1212 @@
+{
+ "generated": "2026-12-30 22:51",
+ "groups": [
+  {
+   "id": "sumsig",
+   "title": "SUMSIG 建材",
+   "file": "SUMSIG.xlsx",
+   "kind": "table",
+   "sheets": [
+    {
+     "id": "mapei",
+     "name": "MAPEI",
+     "rows": 28,
+     "images": 56,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "soudal",
+     "name": "SOUDAL",
+     "rows": 8,
+     "images": 16,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "painting-materials",
+     "name": "Painting Materials",
+     "rows": 12,
+     "images": 20,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "waterproofing",
+     "name": "Waterproofing",
+     "rows": 16,
+     "images": 12,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "saint-gobain",
+     "name": "Saint-Gobain",
+     "rows": 8,
+     "images": 16,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "uncoupling-mat",
+     "name": "Uncoupling Mat",
+     "rows": 1,
+     "images": 2,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "yalun",
+     "name": "Yalun",
+     "rows": 22,
+     "images": 18,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "otto",
+     "name": "OTTO",
+     "rows": 3,
+     "images": 6,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "langsheng-ls",
+     "name": "Langsheng LS",
+     "rows": 37,
+     "images": 62,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "suncoat",
+     "name": "Suncoat",
+     "rows": 15,
+     "images": 24,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "jotun-paint",
+     "name": "Jotun Paint",
+     "rows": 19,
+     "images": 38,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "nippon-paint",
+     "name": "Nippon Paint",
+     "rows": 27,
+     "images": 50,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "dulux",
+     "name": "Dulux",
+     "rows": 15,
+     "images": 18,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "dufa-paint",
+     "name": "Dufa Paint",
+     "rows": 3,
+     "images": 6,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "crown",
+     "name": "Crown",
+     "rows": 3,
+     "images": 6,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "meichao",
+     "name": "Meichao",
+     "rows": 9,
+     "images": 18,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "yuhong",
+     "name": "Yuhong",
+     "rows": 2,
+     "images": 4,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "ardex",
+     "name": "ARDEX",
+     "rows": 13,
+     "images": 26,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "sika",
+     "name": "Sika",
+     "rows": 2,
+     "images": 4,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "baiyun",
+     "name": "Baiyun",
+     "rows": 11,
+     "images": 22,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "carpentry-materials",
+     "name": "Carpentry Materials",
+     "rows": 101,
+     "images": 158,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "jianmei",
+     "name": "Jianmei",
+     "rows": 1,
+     "images": 2,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "toshiba",
+     "name": "Toshiba",
+     "rows": 3,
+     "images": 6,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "wacker",
+     "name": "WACKER",
+     "rows": 8,
+     "images": 16,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "selena",
+     "name": "Selena",
+     "rows": 7,
+     "images": 14,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "acoustic-materials",
+     "name": "Acoustic Materials",
+     "rows": 2,
+     "images": 4,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lihui",
+   "title": "LIHUI 水电材料",
+   "file": "LIHUI.xlsx",
+   "kind": "table",
+   "sheets": [
+    {
+     "id": "pvc-conduit-drainage",
+     "name": "PVC Conduit & Drainage",
+     "rows": 40,
+     "images": 32,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "ppr-water-pipe",
+     "name": "PPR Water Pipe",
+     "rows": 24,
+     "images": 24,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "distribution-box-breaker",
+     "name": "Distribution Box & Breaker",
+     "rows": 79,
+     "images": 24,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "wires-network-cable",
+     "name": "Wires & Network Cable",
+     "rows": 15,
+     "images": 10,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "yuhong",
+     "name": "Yuhong",
+     "rows": 9,
+     "images": 12,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "auxiliary-materials",
+     "name": "Auxiliary Materials",
+     "rows": 81,
+     "images": 54,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "boards",
+     "name": "Boards",
+     "rows": 33,
+     "images": 16,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "cement-sand",
+     "name": "Cement & Sand",
+     "rows": 19,
+     "images": 20,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "switches-sockets",
+     "name": "Switches & Sockets",
+     "rows": 160,
+     "images": 42,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    },
+    {
+     "id": "skshu",
+     "name": "SKSHU",
+     "rows": 4,
+     "images": 4,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Specification",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      },
+      {
+       "label": "Package Detail",
+       "image": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "furniture",
+   "title": "Furniture Catalog 产品清单",
+   "file": "Furniture Catalog - Product List.xlsx",
+   "kind": "table",
+   "sheets": [
+    {
+     "id": "business-sofa",
+     "name": "Business Sofa",
+     "rows": 208,
+     "images": 208,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "coffee-table",
+     "name": "Coffee Table",
+     "rows": 88,
+     "images": 88,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "leather-chair",
+     "name": "Leather Chair",
+     "rows": 81,
+     "images": 81,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "leisure-sofa",
+     "name": "Leisure Sofa",
+     "rows": 72,
+     "images": 72,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "mesh-chair",
+     "name": "Mesh Chair",
+     "rows": 58,
+     "images": 58,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "panel-laminate",
+     "name": "Panel - Laminate",
+     "rows": 219,
+     "images": 219,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "panel-paint-finish",
+     "name": "Panel - Paint Finish",
+     "rows": 187,
+     "images": 187,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "reception-desk",
+     "name": "Reception Desk",
+     "rows": 33,
+     "images": 33,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "sofa-series",
+     "name": "Sofa Series",
+     "rows": 86,
+     "images": 86,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "solid-wood",
+     "name": "Solid Wood",
+     "rows": 71,
+     "images": 71,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "staff-desk-partition",
+     "name": "Staff Desk - Partition",
+     "rows": 28,
+     "images": 28,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "staff-desk",
+     "name": "Staff Desk",
+     "rows": 137,
+     "images": 137,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    },
+    {
+     "id": "tea-table",
+     "name": "Tea Table",
+     "rows": 127,
+     "images": 127,
+     "columns": [
+      {
+       "label": "Product Name",
+       "image": false
+      },
+      {
+       "label": "Product Image",
+       "image": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "家居总览",
+   "kind": "pdf",
+   "sheets": [
+    {
+     "id": "business-sofa",
+     "name": "Business Sofa",
+     "count": 234,
+     "bytes": 23036744,
+     "w": 960,
+     "h": 540
+    },
+    {
+     "id": "coffee-table",
+     "name": "Coffee Table",
+     "count": 89,
+     "bytes": 8261778,
+     "w": 960,
+     "h": 540
+    },
+    {
+     "id": "leather-chair",
+     "name": "Leather Chair",
+     "count": 88,
+     "bytes": 4024478,
+     "w": 960,
+     "h": 540
+    },
+    {
+     "id": "leisure-sofa",
+     "name": "Leisure Sofa",
+     "count": 194,
+     "bytes": 21338740,
+     "w": 1304,
+     "h": 865
+    },
+    {
+     "id": "mesh-chair",
+     "name": "Mesh Chair",
+     "count": 59,
+     "bytes": 2278260,
+     "w": 960,
+     "h": 540
+    },
+    {
+     "id": "panel-laminate",
+     "name": "Panel - Laminate",
+     "count": 245,
+     "bytes": 16586550,
+     "w": 960,
+     "h": 540
+    },
+    {
+     "id": "panel-paint-finish",
+     "name": "Panel - Paint Finish",
+     "count": 200,
+     "bytes": 12282998,
+     "w": 960,
+     "h": 540
+    },
+    {
+     "id": "reception-desk",
+     "name": "Reception Desk",
+     "count": 37,
+     "bytes": 1622396,
+     "w": 1633,
+     "h": 825
+    },
+    {
+     "id": "sofa-series",
+     "name": "Sofa Series",
+     "count": 99,
+     "bytes": 7992812,
+     "w": 1191,
+     "h": 808
+    },
+    {
+     "id": "solid-wood",
+     "name": "Solid Wood",
+     "count": 75,
+     "bytes": 8311962,
+     "w": 992,
+     "h": 709
+    },
+    {
+     "id": "staff-desk-partition",
+     "name": "Staff Desk - Partition",
+     "count": 70,
+     "bytes": 5038422,
+     "w": 1191,
+     "h": 808
+    },
+    {
+     "id": "staff-desk",
+     "name": "Staff Desk",
+     "count": 165,
+     "bytes": 11103170,
+     "w": 960,
+     "h": 540
+    },
+    {
+     "id": "tea-table",
+     "name": "Tea Table",
+     "count": 161,
+     "bytes": 15631864,
+     "w": 960,
+     "h": 540
+    }
+   ]
+  }
+ ]
+}

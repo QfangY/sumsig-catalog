@@ -1,0 +1,7 @@
+# 源文件体积超过 GitHub 单文件 100MB 限制，不入库（站点使用预生成的 WebP 与 JSON）
+*.pdf
+*.xlsx
+
+# 构建日志与临时文件
+tools/pdf_build.log
+.shots/
