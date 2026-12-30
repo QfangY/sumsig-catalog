@@ -423,6 +423,18 @@ svg { display: block; }
   flex-direction: column;
 }
 
+/* 图册沉浸模式：隐藏顶部栏与标题说明，图册占满右侧内容区 */
+body.pdf-mode .topbar { display: none; }
+body.pdf-mode .panel-head { display: none; }
+body.pdf-mode .main { padding: 10px 12px 12px; }
+
+@media (max-width: 860px) {
+  /* 移动端保留顶栏以保留目录入口，只隐藏面包屑与搜索 */
+  body.pdf-mode .topbar { display: flex; padding: 0 2px; }
+  body.pdf-mode .crumbs,
+  body.pdf-mode .search-wrap { display: none; }
+}
+
 .panel {
   display: flex; flex-direction: column;
   flex: 1; min-height: 0;
@@ -750,7 +762,7 @@ td.cell-img { width: 104px; text-align: center; }
   margin-bottom: 9px; padding: 0;
   border: 2px solid transparent;
   border-radius: 6px;
-  background: #fff;
+  background: rgba(255, 255, 255, .09);
   overflow: hidden;
   position: relative;
   transition: border-color .15s var(--ease), transform .15s var(--ease);

@@ -124,7 +124,7 @@ function renderTree() {
       li.className = "leaf";
       li.dataset.key = KEY(g.id, s.id);
       li.tabIndex = 0;
-      const badge = g.kind === "pdf" ? `${s.count} 页` : `${s.rows} 项`;
+      const badge = g.kind === "pdf" ? `${s.count} p` : `${s.rows} 项`;
       li.innerHTML = `<span class="l-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</span><span class="l-badge">${badge}</span>`;
       const go = () => {
         const target = g.kind === "pdf" ? `#/p/${g.id}/${s.id}` : `#/t/${g.id}/${s.id}`;
@@ -185,7 +185,7 @@ function route() {
     const g = groups.find((x) => x.id === seg[1]);
     const s = g?.sheets.find((x) => x.id === seg[2]);
     if (g && s) return showPdf(g, s, Number(params.get("page") || seg[3] || 0));
-    return toast("未找到该图册");
+    return toast("Catalog not found");
   }
 
   if (seg[0] === "t" && seg[1]) {
@@ -240,6 +240,7 @@ async function loadTable(groupId, sheetId) {
 async function showTable(group, sheetMeta, focusRow = -1) {
   const key = KEY(group.id, sheetMeta.id);
   const changed = state.current?.key !== key;
+  document.body.classList.remove("pdf-mode");
 
   if (state.reader) {
     state.reader.destroy();
@@ -423,6 +424,7 @@ function stepLightbox(delta) {
 async function showPdf(group, sheetMeta, page = 0) {
   const key = KEY(group.id, sheetMeta.id);
   const changed = state.current?.key !== key;
+  document.body.classList.add("pdf-mode");
 
   if (changed) {
     if (state.reader) {
@@ -448,26 +450,26 @@ async function showPdf(group, sheetMeta, page = 0) {
         <div class="reader">
           <div class="reader-bar">
             <div class="rb-group">
-              <button class="rb-btn" id="rb-prev" type="button" title="上一页（←）"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
-              <div class="page-input"><input id="rb-page" type="text" inputmode="numeric" value="1" aria-label="页码"><span>/ ${sheetMeta.count}</span></div>
-              <button class="rb-btn" id="rb-next" type="button" title="下一页（→）"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+              <button class="rb-btn" id="rb-prev" type="button" title="Previous page (←)"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+              <div class="page-input"><input id="rb-page" type="text" inputmode="numeric" value="1" aria-label="Page"><span>/ ${sheetMeta.count}</span></div>
+              <button class="rb-btn" id="rb-next" type="button" title="Next page (→)"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
             </div>
             <span class="rb-sep"></span>
             <div class="rb-group">
-              <button class="rb-btn" id="rb-out" type="button" title="缩小（-）">−</button>
+              <button class="rb-btn" id="rb-out" type="button" title="Zoom out (-)">−</button>
               <span class="zoom-label" id="rb-zoom">100%</span>
-              <button class="rb-btn" id="rb-in" type="button" title="放大（+）">＋</button>
+              <button class="rb-btn" id="rb-in" type="button" title="Zoom in (+)">＋</button>
             </div>
             <span class="rb-sep"></span>
             <div class="rb-group">
-              <button class="rb-btn on" id="rb-fitw" type="button" title="适应宽度">适应宽度</button>
-              <button class="rb-btn" id="rb-fitp" type="button" title="整页显示">整页</button>
+              <button class="rb-btn on" id="rb-fitw" type="button" title="Fit width">Fit width</button>
+              <button class="rb-btn" id="rb-fitp" type="button" title="Fit page">Fit page</button>
             </div>
             <span class="rb-sep"></span>
             <div class="rb-group">
-              <button class="rb-btn" id="rb-thumbs" type="button" title="缩略图"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>
-              <button class="rb-btn" id="rb-find" type="button" title="在本图册中检索文字"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-              <button class="rb-btn" id="rb-full" type="button" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg></button>
+              <button class="rb-btn" id="rb-thumbs" type="button" title="Thumbnails"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></button>
+              <button class="rb-btn" id="rb-find" type="button" title="Search in this catalog"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+              <button class="rb-btn" id="rb-full" type="button" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg></button>
             </div>
           </div>
           <div class="reader-stage" id="reader-stage"></div>
@@ -480,7 +482,7 @@ async function showPdf(group, sheetMeta, page = 0) {
       if (!res.ok) throw new Error(res.status);
       meta = await res.json();
     } catch (err) {
-      $("#reader-stage").innerHTML = `<div class="t-empty" style="color:#cfe6e1">图册数据加载失败（${escapeHtml(err.message)}）</div>`;
+      $("#reader-stage").innerHTML = `<div class="t-empty" style="color:#cfe6e1">Failed to load catalog (${escapeHtml(err.message)})</div>`;
       return;
     }
     if (state.current?.key !== key) return;
@@ -494,7 +496,7 @@ async function showPdf(group, sheetMeta, page = 0) {
       onPage: (n) => {
         pageInput.value = String(n);
         history.replaceState(null, "", `#/p/${group.id}/${sheetMeta.id}/${n}`);
-        updateCrumbs(group, sheetMeta, `第 ${n} 页`);
+        updateCrumbs(group, sheetMeta, `Page ${n}`);
       },
       onZoom: (pct) => {
         zoomLabel.textContent = `${pct}%`;
@@ -537,7 +539,7 @@ async function showPdf(group, sheetMeta, page = 0) {
     });
     pageInput.addEventListener("focus", () => pageInput.select());
 
-    updateCrumbs(group, sheetMeta, `第 ${reader.current} 页`);
+    updateCrumbs(group, sheetMeta, `Page ${reader.current}`);
   } else if (state.reader && page > 0) {
     state.reader.goto(page);
   }
@@ -620,18 +622,18 @@ const runGlobalSearch = debounce(async (q) => {
       .join("");
   }
   if (pages.length) {
-    html += `<div class="sp-group">图册页面 · ${pages.length}</div>`;
+    html += `<div class="sp-group">Catalog pages · ${pages.length}</div>`;
     html += pages
       .map(
         (p, i) => `<button class="sp-item" type="button" data-i="${i}" data-type="p">
-          <span class="sp-title">${escapeHtml(p.pn)} · 第 ${p.n} 页</span>
+          <span class="sp-title">${escapeHtml(p.pn)} · Page ${p.n}</span>
           <span class="sp-where">${escapeHtml(pdfGroupTitle)}</span>
           <span class="sp-snip">${snippet(p.t || "", q)}</span>
         </button>`
       )
       .join("");
   }
-  html += `<div class="sp-foot"><span>表格 ${tables.length} 条</span><span>图册 ${pages.length} 条</span></div>`;
+  html += `<div class="sp-foot"><span>Items ${tables.length}</span><span>Pages ${pages.length}</span></div>`;
   panel.innerHTML = html;
 
   $$(".sp-item", panel).forEach((btn) => {

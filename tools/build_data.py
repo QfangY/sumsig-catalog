@@ -36,7 +36,7 @@ BOOKS = [
     ("furniture", "Furniture Catalog - Product List.xlsx", "Furniture Catalog 产品清单"),
 ]
 PDF_GROUP_ID = "home"
-PDF_GROUP_TITLE = "家居总览"
+PDF_GROUP_TITLE = "Furniture Gallery"
 
 PDF_WIDTH = 1800      # 页面渲染宽度（像素）
 PDF_QUALITY = 74

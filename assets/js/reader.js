@@ -54,11 +54,11 @@ export class PdfReader {
       <div class="pg-search" id="pgsearch">
         <div class="pg-search-box">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
-          <input type="search" id="pgs-input" placeholder="在本图册中检索文字…" autocomplete="off">
+          <input type="search" id="pgs-input" placeholder="Search text in this catalog…" autocomplete="off">
         </div>
         <div class="pg-search-list" id="pgs-list"></div>
       </div>
-      <div class="reader-hint" id="hint">Ctrl + 滚轮缩放 · 拖拽平移 · 双击放大 · ← → 翻页</div>`
+      <div class="reader-hint" id="hint">Ctrl + scroll to zoom · Drag to pan · Double-click to enlarge · ← → to flip</div>`
     );
     this.wrap = wrap;
     this.stage.innerHTML = `<div class="pages" id="pages"></div>`;
@@ -190,7 +190,7 @@ export class PdfReader {
     this.loaded.add(n);
     const img = new Image();
     img.decoding = "async";
-    img.alt = `${this.meta.name} 第 ${n} 页`;
+    img.alt = `${this.meta.name} · Page ${n}`;
     img.draggable = false;
     img.onload = () => {
       el.appendChild(img);
@@ -198,7 +198,7 @@ export class PdfReader {
     };
     img.onerror = () => {
       el.classList.add("loaded");
-      el.innerHTML = `<div class="pg-ph" style="position:static;display:grid;place-items:center;height:100%;font-size:12px;color:#6b8683">第 ${n} 页加载失败</div>`;
+      el.innerHTML = `<div class="pg-ph" style="position:static;display:grid;place-items:center;height:100%;font-size:12px;color:#6b8683">Page ${n} failed to load</div>`;
     };
     img.src = pageSrc(this.meta.id, n);
   }
@@ -337,8 +337,7 @@ export class PdfReader {
           if (!btn.dataset.done) {
             btn.dataset.done = "1";
             const img = new Image();
-            img.loading = "lazy";
-            img.alt = `第 ${n} 页`;
+            img.alt = `Page ${n}`;
             img.src = pageSrc(this.meta.id, n);
             btn.prepend(img);
           }
@@ -352,6 +351,7 @@ export class PdfReader {
       btn.className = "thumb-btn";
       btn.type = "button";
       btn.dataset.n = String(p.n);
+      btn.style.aspectRatio = `${p.w} / ${p.h}`;
       btn.innerHTML = `<span>${p.n}</span>`;
       btn.addEventListener("click", () => {
         this.goto(p.n);
@@ -396,7 +396,7 @@ export class PdfReader {
   runSearch() {
     const q = this.pgsInput.value.trim().toLowerCase();
     if (!q) {
-      this.pgsList.innerHTML = `<div class="pg-search-empty">输入关键词，检索图册中的文字</div>`;
+      this.pgsList.innerHTML = `<div class="pg-search-empty">Type a keyword to search this catalog</div>`;
       return;
     }
     const hits = [];
@@ -411,7 +411,7 @@ export class PdfReader {
       if (hits.length >= 60) break;
     }
     if (!hits.length) {
-      this.pgsList.innerHTML = `<div class="pg-search-empty">没有找到「${escapeHtml(q)}」</div>`;
+      this.pgsList.innerHTML = `<div class="pg-search-empty">No match for “${escapeHtml(q)}”</div>`;
       return;
     }
     this.pgsList.innerHTML = hits
