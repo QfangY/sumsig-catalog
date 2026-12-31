@@ -214,12 +214,6 @@ function updateCrumbs(group, sheet, extra) {
 function tableSkeleton() {
   return `
     <div class="panel">
-      <div class="panel-head">
-        <div class="ph-title" style="flex:1">
-          <div class="sk" style="height:18px;width:180px"></div>
-          <div class="sk" style="height:11px;width:120px;margin-top:8px"></div>
-        </div>
-      </div>
       <div class="sk-table">
         <div class="sk sk-head"></div>
         ${Array.from({ length: 9 }, () => `<div class="sk sk-line"></div>`).join("")}
@@ -266,31 +260,9 @@ async function showTable(group, sheetMeta, focusRow = -1) {
   }
   if (state.current?.key !== key) return;
 
-  const imgCount = data.rows.reduce((n, r) => n + Object.values(r.i).length, 0);
   const panel = document.createElement("div");
   panel.className = "panel";
   panel.innerHTML = `
-    <div class="panel-head">
-      <div class="ph-title">
-        <h1>${escapeHtml(sheetMeta.name)}</h1>
-        <p>
-          <span class="tag">${data.rows.length} 项</span>
-          ${imgCount ? `<span class="tag">${imgCount} 图</span>` : ""}
-          <span>${escapeHtml(group.title)}</span>
-        </p>
-      </div>
-      <div class="ph-tools">
-        <label class="table-search">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
-          <input type="search" id="ts-input" placeholder="筛选本表内容" autocomplete="off">
-        </label>
-        <button class="chip" id="ts-csv" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
-          导出 CSV
-        </button>
-        <button class="chip" id="ts-compact" type="button">紧凑</button>
-      </div>
-    </div>
     <div class="table-scroll">
       <table class="sheet">
         <thead><tr><th>#</th>${data.columns.map((c) => `<th>${escapeHtml(c.label)}</th>`).join("")}</tr></thead>
@@ -338,47 +310,7 @@ async function showTable(group, sheetMeta, focusRow = -1) {
     openLightbox(gallery, Number(btn.dataset.g), sheetMeta.name);
   });
 
-  // 表内筛选
-  const filterInput = $("#ts-input", panel);
-  filterInput.addEventListener("input", () => {
-    const q = filterInput.value.trim().toLowerCase();
-    let visible = 0;
-    $$("tr", tbody).forEach((tr) => {
-      const hit = !q || tr.textContent.toLowerCase().includes(q);
-      tr.style.display = hit ? "" : "none";
-      if (hit) visible++;
-    });
-    const tag = $(".ph-title .tag", panel);
-    if (tag) tag.textContent = q ? `${visible} / ${data.rows.length} 项` : `${data.rows.length} 项`;
-  });
-
-  // 导出 CSV
-  $("#ts-csv", panel).addEventListener("click", () => {
-    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const lines = [["序号", ...data.columns.map((c) => c.label)].map(esc).join(",")];
-    data.rows.forEach((r, i) => {
-      const cells = [i + 1, ...data.columns.map((c, ci) => r.c[ci] || "")];
-      lines.push(cells.map(esc).join(","));
-    });
-    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `${sheetMeta.name.replace(/[\\/:*?"<>|]/g, "_")}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast("CSV 已导出");
-  });
-
-  // 紧凑模式
-  $("#ts-compact", panel).addEventListener("click", (e) => {
-    const btn = e.currentTarget;
-    const on = btn.classList.toggle("on");
-    btn.textContent = on ? "宽松" : "紧凑";
-    panel.classList.toggle("dense", on);
-    $$("tbody td", panel).forEach((td) => (td.style.padding = on ? "4px 14px" : ""));
-    $$(".thumb", panel).forEach((t) => (t.style.height = on ? "54px" : ""));
-  });
-
+  // 表内筛选 / 导出 CSV / 紧凑模式：随标题说明条一并移除，表格只有表头与数据行
   if (focusRow >= 0) flashRow(focusRow);
 }
 
