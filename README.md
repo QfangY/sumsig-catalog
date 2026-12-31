@@ -31,9 +31,9 @@
 
 ### 1. 侧边栏目录（`.sidebar`）
 
-- 4 个大类：`SUMSIG 建材`、`LIHUI 水电材料`、`Furniture Catalog 产品清单`、`Furniture Gallery`（图册，全英文展示）。
+- 4 个大类：`SUMSIG Building Materials`、`LIHUI MEP Materials`、`Furniture Catalog`、`Furniture Gallery`（图册）。
 - 大类点击手风琴展开/收起，展开状态持久化到 `localStorage`（键 `sumsig.open`）。
-- 小类：表格显示「N 项」徽标，图册显示「N p」英文页码徽标。
+- 小类：表格显示 `N items` 徽标，图册显示 `N p` 页码徽标。
 - 顶部筛选框实时过滤工作表名，过滤时自动展开所有匹配分组；无匹配显示空态文案。
 - 当前选中项高亮并在目录内自动滚动可见。
 
@@ -160,6 +160,7 @@ gh api -X POST repos/QfangY/sumsig-catalog/pages -f 'source[branch]=main' -f 'so
 
 | 日期 | 变更内容 | 涉及文件 | 说明 |
 | --- | --- | --- | --- |
+| 2026-12-30 | 界面全英文化 | `index.html`、`assets/js/app.js`、`data/manifest.json` | 四个大类改为英文（SUMSIG Building Materials / LIHUI MEP Materials / Furniture Catalog / Furniture Gallery），侧栏筛选、底部署名、搜索框、面包屑、空态与提示、灯箱按钮等界面文案全部英文，仅保留数据内容本身 |
 | 2026-12-30 | 表格只保留表头与数据行 | `assets/js/app.js` | 移除表格上方的标题说明条与「筛选本表内容 / 导出 CSV / 紧凑」按钮，表格区域直接从列头开始 |
 | 2026-12-30 | 全站改中性白配色、侧边栏收窄 | `assets/css/app.css`、`index.html` | 移除青绿主色与 Memphis 装饰，侧边栏改为白底深字并收窄至 248px（1080 以下 226px）；主背景浅灰、卡片纯白，图册舞台改中性深灰；表格中非图片列的图片（如 Package Detail）现在也会显示缩略图；静态资源加版本号避免旧缓存 |
 | 2026-12-30 | 图册只允许放大 | `assets/js/reader.js` | 缩放下限锁定为适应宽度（100%），滚轮向下、`-` 键与双击复位都不会小于该尺寸 |

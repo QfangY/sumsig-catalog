@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SUMSIG 产品目录</title>
-<meta name="description" content="SUMSIG 建材、水电材料与家具产品目录：表格清单与图册在线浏览。">
+<title>SUMSIG Product Library</title>
+<meta name="description" content="SUMSIG building materials, MEP supplies and furniture catalogue: browse tables and catalogues online.">
 <meta name="theme-color" content="#14312f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/app.css">
@@ -14,7 +14,7 @@
   <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#/" title="回到首页">
+    <a class="brand" href="#/" title="Back to home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none">
           <path d="M6 20.5 16 6l10 14.5H6Z" fill="currentColor" opacity=".9"/>
@@ -23,34 +23,34 @@
       </span>
       <span class="brand-text">
         <strong>SUMSIG</strong>
-        <em>产品目录 · PRODUCT LIBRARY</em>
+        <em>PRODUCT LIBRARY</em>
       </span>
     </a>
 
     <div class="side-filter">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
-      <input id="nav-filter" type="search" placeholder="筛选工作表 / 图册" autocomplete="off" spellcheck="false">
-      <button class="filter-clear" id="filter-clear" type="button" aria-label="清除筛选" hidden>&times;</button>
+      <input id="nav-filter" type="search" placeholder="Filter sheets / catalogues" autocomplete="off" spellcheck="false">
+      <button class="filter-clear" id="filter-clear" type="button" aria-label="Clear filter" hidden>&times;</button>
     </div>
 
-    <nav class="tree" id="tree" aria-label="目录"></nav>
+    <nav class="tree" id="tree" aria-label="Catalogue"></nav>
 
     <div class="side-foot">
       <span class="pulse"></span>
-      <span id="build-time">数据加载中…</span>
+      <span id="build-time">Loading data…</span>
     </div>
   </aside>
 
   <main class="main" id="main">
     <header class="topbar">
-      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="打开目录">
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open catalogue">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
-      <nav class="crumbs" id="crumbs" aria-label="位置"></nav>
+      <nav class="crumbs" id="crumbs" aria-label="Location"></nav>
       <div class="search-wrap" id="search-wrap">
         <div class="search-box">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
-          <input id="global-search" type="search" placeholder="搜索产品、规格、图册页面…" autocomplete="off" spellcheck="false" aria-label="全局搜索">
+          <input id="global-search" type="search" placeholder="Search products, specs, catalogue pages…" autocomplete="off" spellcheck="false" aria-label="Search">
           <kbd class="search-kbd">/</kbd>
         </div>
         <div class="search-panel" id="search-panel" hidden></div>
@@ -61,10 +61,10 @@
 </div>
 
 <div class="lightbox" id="lightbox" hidden>
-  <button class="lb-close" id="lb-close" type="button" aria-label="关闭">&times;</button>
-  <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="上一张">&#8249;</button>
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous">&#8249;</button>
   <figure class="lb-stage" id="lb-stage"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
-  <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="下一张">&#8250;</button>
+  <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next">&#8250;</button>
 </div>
 
 <script type="module" src="assets/js/app.js?v=20261230c"></script>

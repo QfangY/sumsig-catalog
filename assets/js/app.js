@@ -54,7 +54,7 @@ async function boot() {
     if (!res.ok) throw new Error(res.status);
     state.manifest = await res.json();
   } catch (err) {
-    $("#tree").innerHTML = `<div class="tree-empty">目录加载失败<br>请检查 data/manifest.json</div>`;
+    $("#tree").innerHTML = `<div class="tree-empty">Failed to load catalogue<br>Check data/manifest.json</div>`;
     return;
   }
   for (const g of state.manifest.groups) {
@@ -63,7 +63,7 @@ async function boot() {
       state.sheetOf.set(KEY(g.id, s.id), s);
     }
   }
-  $("#build-time").textContent = `数据更新于 ${state.manifest.generated}`;
+  $("#build-time").textContent = `Updated ${state.manifest.generated}`;
   try {
     const saved = JSON.parse(localStorage.getItem("sumsig.open") || "[]");
     state.openGroups = new Set(Array.isArray(saved) ? saved : []);
@@ -124,7 +124,7 @@ function renderTree() {
       li.className = "leaf";
       li.dataset.key = KEY(g.id, s.id);
       li.tabIndex = 0;
-      const badge = g.kind === "pdf" ? `${s.count} p` : `${s.rows} 项`;
+      const badge = g.kind === "pdf" ? `${s.count} p` : `${s.rows} items`;
       li.innerHTML = `<span class="l-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</span><span class="l-badge">${badge}</span>`;
       const go = () => {
         const target = g.kind === "pdf" ? `#/p/${g.id}/${s.id}` : `#/t/${g.id}/${s.id}`;
@@ -145,7 +145,7 @@ function renderTree() {
 
   tree.replaceChildren();
   if (!shown) {
-    tree.innerHTML = `<div class="tree-empty">没有匹配「${escapeHtml(state.navFilter)}」的条目</div>`;
+    tree.innerHTML = `<div class="tree-empty">No entries matching “${escapeHtml(state.navFilter)}”</div>`;
     return;
   }
   tree.appendChild(frag);
@@ -192,7 +192,7 @@ function route() {
     const g = groups.find((x) => x.id === seg[1]);
     const s = g?.sheets.find((x) => x.id === seg[2]);
     if (g && s) return showTable(g, s, Number(params.get("row") ?? -1));
-    return toast("未找到该工作表");
+    return toast("Sheet not found");
   }
 
   const g = groups[0];
@@ -225,7 +225,7 @@ async function loadTable(groupId, sheetId) {
   const key = KEY(groupId, sheetId);
   if (state.tableCache.has(key)) return state.tableCache.get(key);
   const res = await fetch(`data/tables/${groupId}/${sheetId}.json`);
-  if (!res.ok) throw new Error(`加载失败 ${res.status}`);
+  if (!res.ok) throw new Error(`Load failed ${res.status}`);
   const data = await res.json();
   state.tableCache.set(key, data);
   return data;
@@ -255,7 +255,7 @@ async function showTable(group, sheetMeta, focusRow = -1) {
   try {
     data = await loadTable(group.id, sheetMeta.id);
   } catch (err) {
-    ws.innerHTML = `<div class="panel"><div class="t-empty">表格加载失败：${escapeHtml(err.message)}</div></div>`;
+    ws.innerHTML = `<div class="panel"><div class="t-empty">Failed to load table: ${escapeHtml(err.message)}</div></div>`;
     return;
   }
   if (state.current?.key !== key) return;
@@ -289,7 +289,7 @@ async function showTable(group, sheetMeta, focusRow = -1) {
         const start = gallery.length;
         imgs.forEach((src) => gallery.push({ src, caption: row.c[0] || sheetMeta.name }));
         tds.push(
-          `<td class="cell-img"><button class="thumb${imgs.length > 1 ? " multi" : ""}" type="button" data-g="${start}" data-count="${imgs.length}" title="点击查看大图"><img src="${imgs[0]}" loading="lazy" alt="${escapeHtml(row.c[0] || "")}"></button></td>`
+          `<td class="cell-img"><button class="thumb${imgs.length > 1 ? " multi" : ""}" type="button" data-g="${start}" data-count="${imgs.length}" title="View image"><img src="${imgs[0]}" loading="lazy" alt="${escapeHtml(row.c[0] || "")}"></button></td>`
         );
       } else {
         const cls = ci === 0 ? "cell-name" : "cell-spec";
@@ -435,7 +435,7 @@ const runGlobalSearch = debounce(async (q) => {
     return;
   }
   panel.hidden = false;
-  panel.innerHTML = `<div class="sp-empty">正在检索…</div>`;
+  panel.innerHTML = `<div class="sp-empty">Searching…</div>`;
   const data = await ensureSearchIndex();
   const low = q.toLowerCase();
 
@@ -455,7 +455,7 @@ const runGlobalSearch = debounce(async (q) => {
   }
 
   if (!tables.length && !pages.length) {
-    panel.innerHTML = `<div class="sp-empty">没有找到「${escapeHtml(q)}」</div>`;
+    panel.innerHTML = `<div class="sp-empty">No matches for “${escapeHtml(q)}”</div>`;
     return;
   }
 
@@ -463,7 +463,7 @@ const runGlobalSearch = debounce(async (q) => {
   const pdfGroupTitle = groupTitle("pdf");
   let html = "";
   if (tables.length) {
-    html += `<div class="sp-group">产品清单 · ${tables.length}</div>`;
+    html += `<div class="sp-group">Product tables · ${tables.length}</div>`;
     html += tables
       .map(
         (t, i) => `<button class="sp-item" type="button" data-i="${i}" data-type="t">

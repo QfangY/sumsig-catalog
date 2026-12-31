@@ -3,7 +3,7 @@
  "groups": [
   {
    "id": "sumsig",
-   "title": "SUMSIG 建材",
+   "title": "SUMSIG Building Materials",
    "file": "SUMSIG.xlsx",
    "kind": "table",
    "sheets": [
@@ -635,7 +635,7 @@
   },
   {
    "id": "lihui",
-   "title": "LIHUI 水电材料",
+   "title": "LIHUI MEP Materials",
    "file": "LIHUI.xlsx",
    "kind": "table",
    "sheets": [
@@ -883,7 +883,7 @@
   },
   {
    "id": "furniture",
-   "title": "Furniture Catalog 产品清单",
+   "title": "Furniture Catalog",
    "file": "Furniture Catalog - Product List.xlsx",
    "kind": "table",
    "sheets": [
